@@ -1,0 +1,15 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - 127.0.0.1:3000:3000
+
+  mongodb:
+    image: mongo:8.0
+    container_name: dokkan-db
+    restart: unless-stopped
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
