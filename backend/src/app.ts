@@ -1,6 +1,6 @@
 import express from 'express';
 import { pinoHttp } from 'pino-http';
-import { logger } from './config/logger';
+import { logger } from './config/logger.ts';
 
 const app = express();
 
