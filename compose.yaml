@@ -3,7 +3,8 @@ services:
     build: ./backend
     ports:
       - 127.0.0.1:3000:3000
-
+    environment:
+      MONGODB_URI: ${MONGODB_URI}
   mongodb:
     image: mongo:8.0
     container_name: dokkan-db
