@@ -1,0 +1,49 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - 127.0.0.1:3000:3000
+    secrets:
+      - mongo_app_password
+    environment:
+      MONGODB_URI: ${MONGODB_URI}
+      MONGO_APP_USERNAME: ${MONGO_APP_USERNAME}
+      MONGO_APP_PASSWORD_FILE: /run/secrets/mongo_app_password
+    volumes:
+      - ./backend/src:/app/src:Z
+    command:
+      [
+        'npx',
+        'nodemon',
+        '--watch',
+        'src',
+        '--ext',
+        'ts',
+        '--exec',
+        'node',
+        'src/server.ts',
+      ]
+  mongodb:
+    image: mongo:8.0
+    container_name: dokkan-db
+    restart: unless-stopped
+    secrets:
+      - mongo_root_password
+      - mongo_app_password
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/mongo_root_password
+      MONGO_DB_NAME: ${MONGO_DB_NAME}
+      MONGO_APP_USERNAME: ${MONGO_APP_USERNAME}
+    volumes:
+      - mongodb_data:/data/db
+      - ./docker/mongo/init.js:/docker-entrypoint-initdb.d/init.js:ro,Z
+
+secrets:
+  mongo_root_password:
+    environment: MONGO_ROOT_PASSWORD
+  mongo_app_password:
+    environment: MONGO_APP_PASSWORD
+
+volumes:
+  mongodb_data:
