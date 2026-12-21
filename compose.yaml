@@ -23,6 +23,16 @@ services:
         'node',
         'src/server.ts',
       ]
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://127.0.0.1:3000/health']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
   mongodb:
     image: mongo:8.0
     container_name: dokkan-db
@@ -38,6 +48,21 @@ services:
     volumes:
       - mongodb_data:/data/db
       - ./docker/mongo/init.js:/docker-entrypoint-initdb.d/init.js:ro,Z
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--host',
+          'mongodb',
+          '--quiet',
+          '--eval',
+          'db.adminCommand({ping: 1})',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
 secrets:
   mongo_root_password:
