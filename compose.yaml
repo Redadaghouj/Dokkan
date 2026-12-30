@@ -7,6 +7,7 @@ services:
       - mongo_app_password
     environment:
       MONGODB_URI: ${MONGODB_URI}
+      NODE_ENV: ${NODE_ENV}
       MONGO_APP_USERNAME: ${MONGO_APP_USERNAME}
       MONGO_APP_PASSWORD_FILE: /run/secrets/mongo_app_password
     volumes:
